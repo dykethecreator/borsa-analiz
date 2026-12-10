@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <title>Borsa Analiz</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-route="list">
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1 id="page-title">Borsa</h1>
+      <p id="status" class="status" aria-live="polite">Yükleniyor…</p>
+    </div>
+    <button id="btn-refresh" class="icon-btn" aria-label="Yenile" title="Yenile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+    </button>
+  </header>
+
+  <div id="toasts" class="toasts"></div>
+
+  <main id="view"></main>
+
+  <form id="add-form" class="addbar" autocomplete="off">
+    <div class="seg" role="radiogroup" aria-label="Piyasa">
+      <label><input type="radio" name="market" value="BIST" checked><span>BIST</span></label>
+      <label><input type="radio" name="market" value="US"><span>ABD</span></label>
+    </div>
+    <input id="add-input" name="symbol" type="text" inputmode="text" autocapitalize="characters"
+           spellcheck="false" placeholder="Sembol veya şirket ara" maxlength="40" aria-label="Sembol">
+    <button type="submit" class="btn primary">Ekle</button>
+    <ul id="suggestions" class="suggestions" hidden></ul>
+  </form>
+
+  <nav id="tabbar" class="tabbar" aria-label="Bölümler">
+    <button type="button" data-tab="list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Liste</span>
+    </button>
+    <button type="button" data-tab="portfolio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9l7.8 4.5A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 12H15z"/></svg><span>Portföy</span>
+    </button>
+    <button type="button" data-tab="corr">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Korelasyon</span>
+    </button>
+    <button type="button" data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Ayarlar</span>
+    </button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
