@@ -11,6 +11,7 @@ import { mountDetail } from './ui/detailView.js';
 import { mountPortfolio } from './ui/portfolioView.js';
 import { mountCorrelation } from './ui/correlationView.js';
 import { mountSettings } from './ui/settingsView.js';
+import { mountGuide } from './ui/guideView.js';
 
 const store = new Store();
 const engine = new DataEngine(store);
@@ -26,7 +27,8 @@ let fx = null;
 let lastRefreshAt = 0;
 let refreshing = false;
 let current = null;      // mounted view controller
-let navDepth = 0;        // in-app history entries we pushed (for the back button)
+const navStack = [];     // hashes we navigated away from (for the in-app back button)
+const curHash = () => location.hash || '#/';
 
 // ====================================================================== context shared with views
 
@@ -54,12 +56,12 @@ const ctx = {
   fxRate: () => fx?.rate ?? null,
   go(hash, { replace = false } = {}) {
     if (replace) { history.replaceState(null, '', hash); route(); return; }
-    if (location.hash === hash) { route(); return; }
-    navDepth++;
+    if (curHash() === hash) { route(); return; }
+    navStack.push(curHash());
     location.hash = hash;
   },
   back() {
-    if (navDepth > 0) { navDepth--; history.back(); } else ctx.go('#/', { replace: true });
+    if (navStack.length) history.back(); else ctx.go('#/', { replace: true });
   },
   refreshOne, refreshAll, checkAlerts,
   resetSnaps() { snaps.clear(); },
@@ -73,11 +75,13 @@ const ROUTES = {
   corr: { title: 'Korelasyon', mount: mountCorrelation, tab: 'corr' },
   settings: { title: 'Ayarlar', mount: mountSettings, tab: 'settings' },
   detail: { title: '', mount: mountDetail, tab: 'list' },
+  rehber: { title: 'Rehber', mount: mountGuide, tab: null },
 };
 
 function parseRoute() {
   const hash = location.hash || '#/';
   if (hash.startsWith('#/s/')) return { name: 'detail', params: { id: decodeURIComponent(hash.slice(4)) } };
+  if (hash.startsWith('#/rehber')) return { name: 'rehber', params: { section: hash.split('/')[2] || null } };
   const name = hash.slice(2);
   return ROUTES[name] && name !== 'detail' ? { name, params: {} } : { name: 'list', params: {} };
 }
@@ -101,8 +105,8 @@ function route() {
 }
 
 window.addEventListener('hashchange', () => {
-  // A back/forward gesture pops our history; keep the depth counter non-negative.
-  if (navDepth > 0 && !location.hash.startsWith('#/s/')) navDepth = Math.max(0, navDepth - 1);
+  // A back gesture (or ctx.back) returns to the hash we last left: pop it.
+  if (navStack.length && navStack.at(-1) === curHash()) navStack.pop();
   route();
 });
 
@@ -111,7 +115,7 @@ els.tabs.addEventListener('click', (e) => {
   if (!btn) return;
   const hash = btn.dataset.tab === 'list' ? '#/' : `#/${btn.dataset.tab}`;
   ctx.go(hash, { replace: true }); // tabs don't stack history; back from a tab exits the app
-  navDepth = 0;
+  navStack.length = 0;
 });
 
 store.subscribe(() => current?.onStore?.());
@@ -225,6 +229,7 @@ function addInstrument(input, market, name = '') {
 }
 
 els.refresh.addEventListener('click', () => refreshAll(true));
+$('btn-help').addEventListener('click', () => ctx.go('#/rehber'));
 
 // ====================================================================== lifecycle
 

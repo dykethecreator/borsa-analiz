@@ -1,6 +1,6 @@
 // Central constants. Tunables live here so modules stay free of magic numbers.
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
 
 export const STORE_KEY = 'bs:v1';
 export const CACHE_PREFIX = 'bc:';

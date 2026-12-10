@@ -1,6 +1,6 @@
 // Service worker: cache-first app shell for offline start. Market APIs are never cached here
 // (DataEngine owns data freshness); cross-origin requests pass straight through.
-const VERSION = 'borsa-shell-v1.2.0';
+const VERSION = 'borsa-shell-v1.3.0';
 const SHELL = [
   './',
   'index.html',
@@ -22,6 +22,7 @@ const SHELL = [
   'js/ui/portfolioView.js',
   'js/ui/correlationView.js',
   'js/ui/settingsView.js',
+  'js/ui/guideView.js',
   'js/portfolio.js',
   'js/analytics/index.js',
   'js/analytics/indicators.js',

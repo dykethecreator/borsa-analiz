@@ -1,4 +1,5 @@
 // Full-screen detail for one instrument: chart + cone, analysis, What-If, position, alerts,
+import { helpLink } from './guideView.js';
 // thesis note, news, management. Live sections redraw on data; input sections persist.
 import {
   h, fmtPrice, fmtPct, fmtNum, fmtAge, fmtMoney, fmtDate, signClass, toast, parseNum, debounce,
@@ -209,12 +210,12 @@ export function mountDetail(container, ctx, { id }) {
       h('div', { class: 'legend small muted' },
         h('span', { class: 'lg lg-cone' }), '1σ/2σ koni ', h('span', { class: 'lg lg-sma' }), 'SMA50 ',
         h('span', { class: 'lg lg-bb' }), 'Bollinger ', h('span', { class: 'lg lg-stop' }), 'Stop ', h('span', { class: 'lg lg-target' }), 'Hedef')),
-    h('section', { class: 'panel' }, h('h3', {}, 'Analiz'), analysisHost),
+    h('section', { class: 'panel' }, h('h3', { class: 'h-help' }, 'Analiz', helpLink(ctx, 'rejim')), analysisHost),
     whatif.el,
-    h('section', { class: 'panel' }, h('h3', {}, 'Pozisyonum'),
+    h('section', { class: 'panel' }, h('h3', { class: 'h-help' }, 'Pozisyonum', helpLink(ctx, 'portfoy')),
       h('div', { class: 'wi-grid' }, h('label', { class: 'wf' }, h('span', {}, 'Adet'), qtyIn), h('label', { class: 'wf' }, h('span', {}, `Ort. maliyet (${cur()})`), costIn)),
       positionOut),
-    h('section', { class: 'panel' }, h('h3', {}, 'Fiyat alarmları'),
+    h('section', { class: 'panel' }, h('h3', { class: 'h-help' }, 'Fiyat alarmları', helpLink(ctx, 'alarm')),
       h('div', { class: 'tool-row' }, dirSel, h('div', { class: 'grow' }, alertPrice), h('button', { class: 'btn small', type: 'button', onclick: addAlert }, 'Ekle')),
       alertChips,
       h('p', { class: 'muted small' }, 'Alarmlar uygulama açıkken/öne geldiğinde kontrol edilir.')),

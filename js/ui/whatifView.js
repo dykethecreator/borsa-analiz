@@ -1,4 +1,5 @@
 // Interactive What-If / position sizing simulator for one instrument.
+import { helpLink } from './guideView.js';
 // Inputs persist to the item's plan (entry, stop, target, amount); results recompute live.
 import { h, svgEl, fmtNum, fmtPct, fmtMoney, parseNum, debounce, signClass } from './dom.js';
 import { positionPlan } from '../analytics/whatif.js';
@@ -236,7 +237,7 @@ export function whatifPanel(ctx, id, { onPlanChange } = {}) {
 
   renderHorizon();
   const el = h('section', { class: 'panel', id: 'whatif' },
-    h('h3', {}, 'What-If · pozisyon simülatörü'),
+    h('h3', { class: 'h-help' }, 'What-If · pozisyon simülatörü', helpLink(ctx, 'whatif')),
     h('div', { class: 'wi-grid' },
       field('Tutar', amountIn, h('small', { class: 'muted' }, currency())),
       field('Giriş fiyatı', entryIn, h('button', {

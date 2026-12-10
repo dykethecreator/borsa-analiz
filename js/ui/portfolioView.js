@@ -1,4 +1,5 @@
 // Portfolio tab: positions valued in a base currency, P/L, day change, allocation, risk to stops.
+import { helpLink } from './guideView.js';
 import { h, fmtMoney, fmtPct, fmtNum, fmtAge, signClass } from './dom.js';
 import { portfolioSummary } from '../portfolio.js';
 
@@ -19,7 +20,7 @@ export function mountPortfolio(container, ctx) {
 
     if (!rows.length) {
       container.replaceChildren(h('div', { class: 'page' },
-        h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Ana para birimi'), baseSeg),
+        h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Ana para birimi'), h('div', { class: 'tool-row' }, baseSeg, helpLink(ctx, 'portfoy'))),
         h('div', { class: 'empty' },
           h('p', {}, 'Henüz pozisyon yok.'),
           h('p', { class: 'muted' }, 'Listeden bir hisseye dokun, "Pozisyonum" bölümüne adet ve ortalama maliyet gir.'))));
@@ -30,7 +31,7 @@ export function mountPortfolio(container, ctx) {
     const alloc = rows.filter((r) => r.weight > 0);
 
     container.replaceChildren(h('div', { class: 'page' },
-      h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Ana para birimi'), baseSeg),
+      h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Ana para birimi'), h('div', { class: 'tool-row' }, baseSeg, helpLink(ctx, 'portfoy'))),
 
       h('section', { class: 'panel totals' },
         h('div', { class: 'tot-main num' }, m(totals.value, 0)),

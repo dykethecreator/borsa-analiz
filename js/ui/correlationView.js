@@ -1,4 +1,5 @@
 // Correlation tab: heatmap of daily-return correlations across the watchlist.
+import { helpLink } from './guideView.js';
 import { h, fmtNum } from './dom.js';
 import { correlationMatrix, HIGH_CORRELATION } from '../analytics/correlation.js';
 
@@ -31,7 +32,7 @@ export function mountCorrelation(container, ctx) {
       type: 'button', class: `seg-btn ${w.days === windowDays ? 'on' : ''}`, 'aria-pressed': String(w.days === windowDays),
       onclick: () => { windowDays = w.days; render(); },
     }, w.label)));
-    const head = h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Pencere'), seg);
+    const head = h('div', { class: 'page-head' }, h('span', { class: 'muted small' }, 'Pencere'), h('div', { class: 'tool-row' }, seg, helpLink(ctx, 'korelasyon')));
     if (!m) {
       container.replaceChildren(h('div', { class: 'page' }, head,
         h('div', { class: 'empty' }, h('p', {}, 'En az iki hissenin geçmiş verisi gerekiyor.'))));
